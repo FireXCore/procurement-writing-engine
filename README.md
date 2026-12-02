@@ -41,7 +41,7 @@ The default recommended deployment profile is Harper for English and Virastar fo
 After the required CI gates pass and a prerelease appears on [GitHub Releases](https://github.com/FireXCore/procurement-writing-engine/releases), download the alpha tarball and `SHA256SUMS.txt`, verify the checksum, then install the local file. Public source alone does not indicate that a release artifact has passed qualification. Registry distribution is prepared separately; check the npm package page for actual availability. Use only the alpha dist-tag, not a stable release claim.
 
 ```sh
-npm install ./procurement-writing-engine-0.1.0-alpha.8.tgz # only after the alpha.8 release exists
+npm install ./procurement-writing-engine-0.1.0-alpha.10.tgz # only after the alpha.10 release exists
 npm install --save-exact harper.js@3.2.0 virastar@0.22.1
 ```
 
@@ -55,6 +55,20 @@ npm install --save-exact harper.js@3.2.0 virastar@0.22.1
 ```
 
 [Registry package](https://www.npmjs.com/package/procurement-writing-engine) · [Browser demo](https://procurement-writing-engine.vercel.app/). The registry link is not a publication receipt.
+
+
+## Command-line review (alpha.10 candidate)
+
+The `pwe` executable is packaged with the SDK. No extra CLI framework, network service, automatic edits or language inference is introduced. Install the exact qualified tarball first and the pinned providers locally:
+
+```sh
+npm install ./procurement-writing-engine-0.1.0-alpha.10.tgz harper.js@3.2.0 virastar@0.22.1 @textlint/kernel@16.1.3 @textlint/textlint-plugin-text@16.1.3
+npm exec -- pwe --version
+npm exec -- pwe doctor
+npm exec -- pwe review document.json --format json
+```
+
+Install `dictionary-fa@2.0.0` and pass `--dictionary` for optional local Persian spelling evidence. `--no-policies` explicitly omits English Textlint policies. See [CLI guide](docs/CLI.md) for UTF-8 JSON input, region maps, stdin, exit codes and security boundaries. These commands apply only after the qualified alpha.10 artifact exists; registry availability is a separate publication step.
 
 ## Run the local contract suite
 

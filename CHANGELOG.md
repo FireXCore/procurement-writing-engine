@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.10 — CLI candidate
+
+- Add a packaged local `pwe` command for review-only JSON documents, stdin, help, version and provider diagnostics.
+- Require authoritative regions; reject malformed and oversized inputs without source logging or mutation.
+- Add source-level cross-platform CLI contract tests and a clean-consumer installed-bin bilingual smoke test.
+- Preserve the existing SDK and security gates; no external process or remote provider integration.
+
 ## 0.1.0-alpha.9
 
 - Harden supported-script and invisible-character validation and region-edge edits.
