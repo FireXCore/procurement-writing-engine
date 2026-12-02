@@ -21,3 +21,7 @@ Report vulnerabilities privately to the repository maintainer. Release and integ
 - GitHub Actions references are pinned to full commit hashes; credentials are not persisted on checkout. This is hardening, not an upstream dependency audit. No automatic publication is authorized. Current release remains unchanged until a new independently qualified version is approved.
 
 Alpha 9 release additionally rejects default-ignorable characters (except Persian ZWNJ), guards edits touching protected region edges, independently queries OSV for exact root and clean-consumer dependency versions, and requires successful CodeQL security-extended analysis. This is not a complete proof of security or equivalent meaning. Unavailable scans, findings or missing reports block release; exact version and digest must match the verified artifact. No private advisory is disclosed by CI.
+
+## CLI boundary (alpha 10)
+
+The CLI accepts only operator-authorized JSON documents with the existing complete region partition. It does not infer protections or apply changes, launch external tools, or use remote providers. JSON findings on stdout can contain private prose; the operator must protect redirects, terminal history and logs. Module resolution in doctor is not provider qualification. Local providers are trusted code in the CLI process and not OS-sandboxed; enforce host resource limits independently. The optional SDK process-tree risk is not fixed or enabled by the CLI.
