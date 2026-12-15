@@ -42,7 +42,7 @@ jobs:
         run: |
           curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 20000 --output "$RUNNER_TEMP/mana.csv" https://raw.githubusercontent.com/MahtaFetrat/ManaTTS-Persian-Speech-Dataset/5ee92110143b01cdf46ee27e0df1cb7ebb39a7f0/sample_data/metadata.csv
           node lab/mana/run.mjs "$RUNNER_TEMP/mana.csv"
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Install isolated Parquet reader
